@@ -11,7 +11,8 @@
 }(this, function (global) {
 
     var defaults = {
-            use_specified   : false
+            use_specified   : false,
+            use_hex         : true
         },
         options = copy({}, defaults),
         Inlinr;
@@ -274,7 +275,9 @@
             // if it has any length
             if ( style_str ) {
                 // translate all colors to Hex
-                style_str = rgbToHex(style_str);
+                if ( options.use_hex ) {
+                    style_str = rgbToHex(style_str);
+                }
                 // whether to actually set the style attribute
                 if ( do_inline ) {
                     // inline it - set it to the style attribute of the element
